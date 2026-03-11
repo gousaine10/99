@@ -1,6 +1,3 @@
-
-
-
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -377,9 +374,73 @@ html.pl-lock, body.pl-lock{ overflow:hidden!important; }
     -webkit-text-stroke: 0.3px var(--arcade-stroke);
     letter-spacing: 1.4px;
 }
+
+/* ============ TikTok In-App Browser Overlay ============ */
+.tt-overlay{position:fixed;inset:0;background:rgba(255,255,255,.78);backdrop-filter:blur(2px);z-index:3001;display:none;justify-content:center;align-items:center;padding:20px;}
+.tt-overlay.show{display:flex;}
+.tt-top-menu{position:fixed;top:16px;right:18px;z-index:3002;text-align:center;}
+.tt-dots{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.10);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#111;animation:ttPulse 1.2s infinite;}
+.tt-arrow{font-size:40px;margin-top:4px;animation:ttBounce 1.2s infinite;}
+.tt-box{width:100%;max-width:560px;background:#fff;border-radius:22px;padding:28px 24px;box-shadow:0 18px 45px rgba(0,0,0,.15);text-align:center;}
+.tt-box h2{margin:0;font-size:22px;line-height:1.5;color:#233142;font-family:Arial,sans-serif;font-weight:800;}
+.tt-box .small{margin-top:14px;color:#666;font-size:15px;line-height:1.6;font-family:Arial,sans-serif;}
+.tt-btns{margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.tt-btn{border:none;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer;font-family:Arial,sans-serif;}
+.tt-btn-dark{background:#111;color:#fff;}
+.tt-btn-light{background:#ececec;color:#111;}
+.tt-play-protect-badge{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:18px;background:rgba(46,204,113,.12);border:1px solid #2ecc71;padding:10px 15px;border-radius:24px;font-size:14px;font-family:Arial,sans-serif;}
+.tt-secure-text,.tt-dot,.tt-verified-text{color:#27ae60;font-weight:700;}
+@keyframes ttPulse{0%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.8}100%{transform:scale(1);opacity:1}}
+@keyframes ttBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
 </style>
 
-<!-- ===== Page Loader (3s) – put this right before </body> ===== -->
+<!-- ===== Page Loader (3s) – put this right before 
+<div id="ttOverlay" class="tt-overlay" aria-hidden="true">
+  <div class="tt-top-menu">
+    <div class="tt-dots">⋮</div>
+    <div class="tt-arrow">⬇</div>
+  </div>
+  <div class="tt-box" role="dialog" aria-modal="true" aria-labelledby="ttTitle">
+    <h2 id="ttTitle">Please Click On The Three Dots At The Top<br>And Open in Browser</h2>
+    <div class="small">After opening in your browser, continue normally.</div>
+    <div class="tt-btns">
+      <button class="tt-btn tt-btn-dark" type="button" onclick="closeTikTokMessage()">OK</button>
+    </div>
+    <div class="tt-play-protect-badge">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ecc71" stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      </svg>
+      <span class="tt-secure-text">Secure</span>
+      <span class="tt-dot">•</span>
+      <span class="tt-verified-text">Verified by Play Protect</span>
+    </div>
+  </div>
+</div>
+
+
+<script>
+(function(){
+  const ua = navigator.userAgent || "";
+  const isTikTok = /TikTok/i.test(ua);
+  window.closeTikTokMessage = function(){
+    const el = document.getElementById('ttOverlay');
+    if (el) {
+      el.classList.remove('show');
+      el.setAttribute('aria-hidden','true');
+    }
+  };
+  window.addEventListener('load', function(){
+    if (!isTikTok) return;
+    const el = document.getElementById('ttOverlay');
+    if (!el) return;
+    el.classList.add('show');
+    el.setAttribute('aria-hidden','false');
+  });
+})();
+</script>
+
+</body> ===== -->
 <style>
   html.pl-lock, body.pl-lock { overflow: hidden !important; }
 
